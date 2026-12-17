@@ -17,7 +17,7 @@
 
 ## Overview
 
-RayDx Frontend provides the browser interface for the [RayDx chest X-ray pneumonia detection system](https://github.com/ysham123/raydx-backend). Users can upload a chest X-ray image — or click one of four built-in sample scans (`normal1`, `normal2`, `pneumonia1`, `pneumonia2`) — submit it to the Flask inference API (`POST /predict`), and inspect the classification, confidence score, and generated radiological report.
+RayDx Frontend provides the browser interface for the [RayDx chest X-ray pneumonia detection system](https://github.com/ysham123/raydx-backend). Users can upload a chest X-ray image (or pick one of four built-in sample scans: `normal1`, `normal2`, `pneumonia1`, `pneumonia2`), submit it to the Flask inference API (`POST /predict`), and inspect the classification, confidence score, and generated radiological report.
 
 ```mermaid
 flowchart LR
