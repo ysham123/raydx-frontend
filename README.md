@@ -1,70 +1,80 @@
-# Getting Started with Create React App
+<div align="center">
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# RayDx Frontend
 
-## Available Scripts
+**React and Tailwind CSS web client for uploading chest X-rays and reviewing real-time pneumonia detection results from RayDx.**
 
-In the project directory, you can run:
+![React](https://img.shields.io/badge/React-19-0F172A?style=flat-square&logo=react&logoColor=61DAFB)
+![React Router](https://img.shields.io/badge/Router-React_Router_7-0F172A?style=flat-square&logo=reactrouter&logoColor=CA4245)
+![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
+[![Backend](https://img.shields.io/badge/Backend-raydx--backend-0F172A?style=flat-square&logo=flask&logoColor=E2E8F0)](https://github.com/ysham123/raydx-backend)
 
-### `npm start`
+[Overview](#overview) · [Routes](#routes) · [Quick start](#quick-start) · [Project structure](#project-structure) · [Backend repo](https://github.com/ysham123/raydx-backend)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+</div>
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Overview
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+RayDx Frontend provides the browser interface for the [RayDx chest X-ray pneumonia detection system](https://github.com/ysham123/raydx-backend). Users can upload a chest X-ray image — or click one of four built-in sample scans (`normal1`, `normal2`, `pneumonia1`, `pneumonia2`) — submit it to the Flask inference API (`POST /predict`), and inspect the classification, confidence score, and generated radiological report.
 
-### `npm run build`
+```mermaid
+flowchart LR
+    U["Upload Page (/)<br/>File Picker or Sample X-Ray"] -->|"POST /predict (multipart)"| BE["raydx-backend<br/>MobileNetV2 + Report API"]
+    BE -->|"JSON result"| R["Result View (/result)<br/>Prediction · Confidence · Report"]
+    R --> H["Scan History (/history)"]
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+> **Note:** RayDx is an educational and research prototype, not a clinical diagnostic tool.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Routes
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Route | Component | Purpose |
+| :--- | :--- | :--- |
+| `/` | `src/Upload.js` | Upload a chest X-ray or run one-click analysis on bundled Normal / Pneumonia sample images |
+| `/result` | `src/Result.js` | Display the predicted class, confidence score, and AI-generated radiological summary |
+| `/history` | `src/History.js` | Browse previously analyzed scans |
+| `/process` | `src/Process.js` | Walkthrough of the MobileNetV2 inference and reporting pipeline |
 
-### `npm run eject`
+## Quick start
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Prerequisites
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Node.js 18+ and npm
+- Running instance of [`raydx-backend`](https://github.com/ysham123/raydx-backend) (the upload form defaults to the hosted endpoint in `src/Upload.js`; switch the fetch URL to `http://127.0.0.1:8000/predict` for local backend development)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Install and run
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+git clone https://github.com/ysham123/raydx-frontend.git
+cd raydx-frontend
+npm install
+npm start
+```
 
-## Learn More
+The development server starts at `http://localhost:3000`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Build and test
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm test         # Run React Testing Library suite
+npm run build    # Create optimized production bundle in build/
+```
 
-### Code Splitting
+## Project structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```text
+raydx-frontend/
+├── public/                 # Static HTML shell and icons
+├── src/
+│   ├── App.js              # Router layout (/, /result, /history, /process)
+│   ├── Navbar.js           # Top navigation bar
+│   ├── Upload.js           # File upload, sample X-rays, and POST /predict client
+│   ├── Result.js           # Prediction and radiological report view
+│   ├── History.js          # Past analysis records
+│   ├── Process.js          # Model pipeline explainer
+│   └── assets/             # Sample chest X-rays and MobileNetV2 diagram
+├── package.json
+└── tailwind.config.js
+```
